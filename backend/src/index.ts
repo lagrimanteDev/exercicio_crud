@@ -4,6 +4,7 @@ import { login } from './controllers/authController'
 import { AuthRequest, verifyJWT } from './middleware/authMiddleware'
 import z from 'zod'
 import { validate } from './services/validate'
+import { createProduct, getProductById, getProducts } from './controllers/productController'
 
 const app = express()
 const PORT = 5000
@@ -30,9 +31,17 @@ app.get('/', (req, res) => {
 
 app.post('/login', validate(schemaLogin), login)
 
+
 app.get('/perfil', verifyJWT, (req: AuthRequest, res: Response) => {
     res.status(200).json({ message: `Seja bem vindo! Seu id é ${req.userId}` })
 })
+
+app.get('/produtos', getProducts)
+
+
+app.get('/produtos/:id', getProductById)
+
+app.post('produtos', createProduct)
 
 app.get('/users', (req, res) => {
     // return res.status(400).json({ message: "Não habilitado!" })

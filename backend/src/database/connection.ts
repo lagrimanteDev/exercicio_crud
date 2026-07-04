@@ -9,6 +9,8 @@ const config: Knex.Config = {
         password: 'root', // verificar se a senha do banco de dados é a mesma que está sendo usada aqui
         database: 'desenv_web_rpv' // atualizar conforme seu banco de dados
     },
+
+    // TUDO OK POR AQUI
     pool: { min: 2, max: 10 }
 }
 
